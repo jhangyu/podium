@@ -27,7 +27,7 @@ from pathlib import Path
 
 CLAUDE_HOME = Path.home() / ".claude"
 SNAPSHOT_DIR = Path("/tmp/claude-team-shutdown")
-SOCKET_DIR = Path(f"/tmp/tmux-{os.getuid()}")
+SOCKET_DIR = Path(os.environ.get("TMUX_TMPDIR") or "/tmp") / f"tmux-{os.getuid()}"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:

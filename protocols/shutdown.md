@@ -12,7 +12,7 @@ Must run before `TeamDelete`, and must return `ok: true` before any later phase 
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/team_shutdown.py snapshot <team-name>
 ```
 
-The script reads the member/pane mapping from the team config, scans every `/tmp/tmux-<uid>/claude-swarm-*` socket, and matches pane ownership. It records:
+The script reads the member/pane mapping from the team config, scans every `${TMUX_TMPDIR:-/tmp}/tmux-<uid>/claude-swarm-*` socket, and matches pane ownership. It records:
 
 - `cleanup_mode` — `"server"` when every live pane on the socket belongs to this team, or `"pane"` when the socket also carries panes from elsewhere.
 - `target_panes` — the pane IDs belonging to this team.
@@ -170,7 +170,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/team_shutdown.py verify <team-name>
 - **Exclusive socket** (every live pane belongs to the target team) → `kill-server`; **mixed socket** → per-pane `kill-pane`, never `kill-server`.
 - `shutdown_approved` and idle notifications are not evidence of process termination.
 - Ambiguous socket matching (several sockets match equally and cannot be distinguished) → fail closed: refuse both snapshot and termination.
-- The default tmux socket is never scanned; the script scans every `/tmp/tmux-<uid>/claude-swarm-*` socket.
+- The default tmux socket is never scanned; the script scans every `${TMUX_TMPDIR:-/tmp}/tmux-<uid>/claude-swarm-*` socket.
 - LEGACY: never remove team/task directories manually. IMPLICIT: only as described in Phase 5, after the gates passed.
 
 ## Residue Checks
