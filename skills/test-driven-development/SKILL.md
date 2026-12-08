@@ -26,6 +26,10 @@ Write the test first. Watch it fail. Write minimal code to pass.
 - Generated code
 - Configuration files
 
+**Exceptions (no permission needed; project test policy):**
+- UI layout, styling, copy and click-to-callback wiring (verify by running once; do not commit a test)
+- Red/green runs done in a scratch dir that is not committed, when the project test policy says the behavior does not earn a permanent test
+
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
 ## The Iron Law
