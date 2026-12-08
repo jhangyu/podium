@@ -20,6 +20,7 @@ Define each round's milestone with **mechanically checkable acceptance criteria*
 
 Review happens once per round, not per member or per deliverable.
 The reviewer task lists assigned dimensions `techdebt, architecture` plus any others the diff needs; they are mandatory every round.
+A diff that implements a UI mockup adds `layout`, and the task names the mockup path.
 When every task in the round is complete (with test-runner PASS evidence where a test-runner exists),
 spawn a single `podium:team-reviewer` named `round-{N}-reviewer-{model}` scoped to the round's combined diff
 — across all squad worktrees when squads are in use.

@@ -1,6 +1,6 @@
 ---
 description: "Launch a multi-reviewer parallel code review with specialized review dimensions and automatic documentation of findings"
-argument-hint: "<target> [--reviewers security,performance,architecture,testing,accessibility,techdebt] [--base-branch <branch>] [--doc]"
+argument-hint: "<target> [--reviewers security,performance,architecture,testing,accessibility,layout,techdebt] [--base-branch <branch>] [--doc]"
 ---
 
 # team-review
@@ -43,10 +43,11 @@ Team creation: follow `${CLAUDE_PLUGIN_ROOT}/protocols/team-mode.md`.
 - Then use TaskCreate per reviewer.
 
 Default dimensions and agent mapping:
-- Each dimension (`security`, `performance`, `architecture`, `testing`, `accessibility`, `techdebt`) → one `podium:team-reviewer`.
+- Each dimension (`security`, `performance`, `architecture`, `testing`, `accessibility`, `techdebt`; `layout` (opt-in)) → one `podium:team-reviewer`.
 - Each reviewer runs only the checks `${CLAUDE_PLUGIN_ROOT}/protocols/review.md §Dimensions` assigns to its dimension.
 
 All six dimensions are the DEFAULT set; `techdebt` runs whenever `--reviewers` is omitted.
+`layout` is not in the default set; add it when the target implements a UI mockup, and name the mockup path in its task.
 If `--reviewers` is specified, spawn only the listed dimensions (the only way to exclude techdebt).
 
 Always spawn ONE `podium:team-doc-updater`, with or without `--doc`.
@@ -77,7 +78,7 @@ For every register-bound finding (pre-existing, deferred, shortcut), per `review
 
 After the row IDs are assigned, update the C3 trust tally counts for this run.
 
-For every finding tagged `needs-user-decision` (`review.md` G14, G17), ask the user and record the answer in the finding.
+For every finding tagged `needs-user-decision` (`review.md` G14, G17, §Dimensions Layout), ask the user and record the answer in the finding.
 Asking does not change blocking: a `pre-existing` finding still goes to the register only (S1).
 
 ## Phase 5: Documentation

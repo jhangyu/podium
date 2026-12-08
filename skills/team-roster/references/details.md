@@ -43,7 +43,6 @@ navigation/quick-start entry point and usage instructions.
 | ui-designer, ui-ux-designer | UI component design, wireframes, design systems, accessibility | ${CLAUDE_PLUGIN_ROOT}/roster/ui-designer.md, ${CLAUDE_PLUGIN_ROOT}/roster/ui-ux-designer.md |
 | design-system-architect | Design tokens, multi-brand theming, component libraries | ${CLAUDE_PLUGIN_ROOT}/roster/design-system-architect.md |
 | accessibility-expert | WCAG compliance, screen reader/keyboard nav, a11y testing | ${CLAUDE_PLUGIN_ROOT}/roster/accessibility-expert.md |
-| ui-visual-validator | Visual regression testing, screenshot analysis, design compliance | ${CLAUDE_PLUGIN_ROOT}/roster/ui-visual-validator.md |
 | mobile-developer, flutter-expert, ios-developer | Cross-platform (React Native/Flutter) and native iOS/Swift development | ${CLAUDE_PLUGIN_ROOT}/roster/mobile-developer.md, ${CLAUDE_PLUGIN_ROOT}/roster/flutter-expert.md, ${CLAUDE_PLUGIN_ROOT}/roster/ios-developer.md |
 | python-pro | Python 3.12+, async, uv/ruff/pydantic, performance optimization | ${CLAUDE_PLUGIN_ROOT}/roster/python-pro.md |
 | typescript-pro, javascript-pro | Advanced TypeScript types/generics; modern JS ES6+ async patterns | ${CLAUDE_PLUGIN_ROOT}/roster/typescript-pro.md, ${CLAUDE_PLUGIN_ROOT}/roster/javascript-pro.md |

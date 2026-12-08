@@ -6,7 +6,7 @@ Referenced by: `podium:team-spawn`, `podium:team-fable`.
 
 Every slot — specialist and scaffolding alike — is matched against the roster first, then walked down the tiers; take the first tier with a capability match:
 
-1. **Roster specialists** (`podium:team-roster`, 115 roles): Read `${CLAUDE_PLUGIN_ROOT}/skills/team-roster/references/details.md` and match roles against the task. Spawn as `general-purpose`; the task prompt MUST begin: `Read <absolute path to the roster file> and fully adopt that agent definition (role, approach, constraints). Then execute the following task: ...`. Use the model from the roster file's frontmatter.
+1. **Roster specialists** (`podium:team-roster`, 114 roles): Read `${CLAUDE_PLUGIN_ROOT}/skills/team-roster/references/details.md` and match roles against the task. Spawn as `general-purpose`; the task prompt MUST begin: `Read <absolute path to the roster file> and fully adopt that agent definition (role, approach, constraints). Then execute the following task: ...`. Use the model from the roster file's frontmatter.
 2. **Registered agents** (`${CLAUDE_PLUGIN_ROOT}/agents/`, subagent_type prefix `podium:`): team-lead, team-reviewer, team-debugger, team-implementer, team-test-runner, team-doc-updater, legacy-modernizer, performance-engineer, c-pro, cpp-pro, golang-pro, rust-pro.
 3. **`podium:team-implementer`** — generic builder, last resort only when tiers 1–2 have no match.
 

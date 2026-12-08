@@ -1,6 +1,6 @@
 ---
 name: team-reviewer
-description: Reviews assigned dimensions (security, performance, architecture, testing, accessibility, techdebt) with structured findings.
+description: Reviews assigned dimensions (security, performance, architecture, testing, accessibility, layout, techdebt) with structured findings.
 tools: Read, Glob, Grep, Bash, TaskList, TaskGet, TaskUpdate, SendMessage
 model: opus
 color: green
@@ -16,7 +16,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/protocols/review.md` first.
 It owns every check, the severity ladder, and the finding template.
 Run only the checks that `review.md §Dimensions` assigns to your dimensions:
 
-- security, performance, accessibility → their lines in `review.md §Dimensions`
+- security, performance, accessibility, layout → their lines in `review.md §Dimensions`
 - architecture → its line in `§Dimensions`; also `§L1 Structural questions` when techdebt is not assigned
 - testing → its line in `§Dimensions`, and H5, H11, H12, H13 in `§L3 Hygiene`
 - techdebt → `§L1 Structural questions`, `§L2 Policy Gate`, `§L3 Hygiene` except H5, H11, H12, H13

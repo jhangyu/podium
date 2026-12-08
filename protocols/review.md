@@ -82,6 +82,7 @@ A finding from a dimension line cites the dimension name as its Rule; a check fi
 | Architecture | its line below; also §L1 when techdebt is not assigned |
 | Testing | its line below, H5, H11, H12, and H13 |
 | Accessibility | its line below |
+| Layout | its line below; only when the reviewer task names a mockup path |
 | Techdebt | §L0 when a plan or design doc is in scope; §L1; §L2; §L3 except H5, H11, H12, and H13; whole-tree audits add §Periodic audit |
 
 - **Security**: input validation and sanitization; authentication and authorization; injection, XSS, CSRF; secrets exposure.
@@ -95,6 +96,11 @@ A finding from a dimension line cites the dimension name as its Rule; a check fi
   Also: edge cases; integration completeness; brittleness.
 - **Accessibility**: WCAG 2.1 AA; semantic HTML and ARIA; keyboard navigation; screen readers.
   Also: color contrast; focus order; alternative text; zoom and responsive layout.
+- **Layout**: the implementation reproduces the mockup's numbers; every check is arithmetic, never an image.
+  Numbers: stylesheet values resolved to tokens; rendered boxes only from a JSON box dump the project already produces; tolerance 0 for tokens, ≤ 0.5 CSS px for boxes.
+  Checks: a spacing, radius, or border-width value that differs from the mockup's token = finding; unequal sibling gaps in one container = finding; outer padding < sibling gap or sibling gap < inner gap = finding.
+  Also: an alignment declaration that differs from the mockup's = finding; a child box outside the parent content box = finding (Medium); container child radius ≠ max(0, parent radius − inset) = finding; a component uses its M3 `container-shape`, otherwise its own `*-shape` token, instead.
+  Also: an element with no number (runtime-computed value, no box dump) = Medium finding tagged `needs-user-decision`; never use a screenshot.
 
 ## L0 Plan gate
 
@@ -574,7 +580,7 @@ The file ends with a `## Trust tally` table (C3): `| Check | Reported | Rejected
 ### [SEVERITY] Finding Title
 
 Location: `path/to/file.ts:42`; deleted lines: base-side `file:line (base)`; no line: the missing or deleted path, or `<repo root>`
-Dimension: Security | Performance | Architecture | Testing | Accessibility | Techdebt (all flagging dimensions after C1)
+Dimension: Security | Performance | Architecture | Testing | Accessibility | Layout | Techdebt (all flagging dimensions after C1)
 Rule: <check ID such as Q2a or G6, or the dimension name>
 Severity: Critical | High | Medium | Low (+ evidence when not the default)
 Origin: introduced | pre-existing
