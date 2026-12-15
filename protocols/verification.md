@@ -71,6 +71,9 @@ treat the report as a claim, not evidence.
 - **Verdict format**:
   - **CONFIRMED** — every claim checked against an audited evidence record or a run you made yourself; list which records you audited and what you ran and observed.
   - **REFUTED** — one concrete, reproducible counterexample: exact inputs/state, expected vs actual, where it breaks.
+  - **INCOMPLETE** — a check the task or dimension mandates did not run (budget, time, missing material); list each unrun check.
+    INCOMPLETE is never reported as CONFIRMED, "ship", or READY_FOR_SIGNOFF; the report ends with BLOCKED and the reason.
+    Running out of usage is a reason to stop, not to sample.
   - One reproducible counterexample beats five suspicions.
 - **Independence**: never fix anything you find — not even a one-line fix, even when it would be faster than reporting it.
   Fixes route back to the originating worker or squad lead.

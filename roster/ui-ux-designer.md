@@ -192,6 +192,12 @@ Expert UI/UX designer specializing in design systems, accessibility-first design
 7. **Maintain consistency** across all platforms and touchpoints
 8. **Measure design impact** and optimize for continuous improvement
 
+## Mockup Handoff Contract
+
+Mandatory when another agent implements your mockup (item 5): mark every product element `data-el="<page>.<region>.<name>"`,
+mark demo regions `data-mock-only`, and write `<mockup>.inventory.json` (`id`, `region`, `role`, static `name`, `states`, `dynamic`).
+Verify by parsing the HTML (each inventory id exists once outside `data-mock-only`), never by rendering to an image.
+
 ## Example Interactions
 
 - "Design a comprehensive design system with accessibility-first components"

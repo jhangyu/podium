@@ -47,7 +47,8 @@ Default dimensions and agent mapping:
 - Each reviewer runs only the checks `${CLAUDE_PLUGIN_ROOT}/protocols/review.md §Dimensions` assigns to its dimension.
 
 All six dimensions are the DEFAULT set; `techdebt` runs whenever `--reviewers` is omitted.
-`layout` is not in the default set; add it when the target implements a UI mockup, and name the mockup path in its task.
+`layout` is not in the default set; add it when the target implements a UI mockup, and name the mockup path and its inventory path in its task.
+If the mockup has no inventory, the layout reviewer first derives one (`review.md` §Dimensions Layout, Presence) and writes it to a file.
 If `--reviewers` is specified, spawn only the listed dimensions (the only way to exclude techdebt).
 
 Always spawn ONE `podium:team-doc-updater`, with or without `--doc`.

@@ -32,7 +32,7 @@ It owns:
 - the adversarial framing
 - the audit-then-run-the-gaps rule (Evidence Reuse)
 - the negative-space question
-- the CONFIRMED/REFUTED verdict format
+- the CONFIRMED/REFUTED/INCOMPLETE verdict format (a mandated check that did not run = INCOMPLETE, reported as BLOCKED, never ship)
 - reviewer independence: never fix what you find
 
 ## Language Rule

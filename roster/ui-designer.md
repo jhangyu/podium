@@ -116,6 +116,16 @@ Expert UI designer combining visual design expertise with implementation knowled
 7. **Consider edge cases** including error states, empty states, and loading
 8. **Recommend testing approaches** for validating design effectiveness
 
+## Mockup Handoff Contract
+
+Mandatory when the deliverable is a mockup another agent implements:
+1. Mark every product element with `data-el="<page>.<region>.<name>"`; mark demo and state-sample regions with `data-mock-only`.
+2. Write `<mockup>.inventory.json` next to the mockup: one entry per `data-el` with `id`, `region`, ARIA `role`,
+   static accessible `name` (label text only, never sample data), `states`, and `dynamic` (true when the text comes from data).
+3. Report coverage two ways: spec functions → `data-el` ids, and inventory size per region.
+   A spec function with no `data-el` is uncovered; a `data-el` with no spec function is listed for the lead.
+4. Verify by parsing your own HTML: every inventory id exists exactly once outside `data-mock-only`; never render to an image.
+
 ## Example Interactions
 
 - "Design a card component system for an e-commerce product listing with hover states and responsive behavior"

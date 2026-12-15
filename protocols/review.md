@@ -82,7 +82,7 @@ A finding from a dimension line cites the dimension name as its Rule; a check fi
 | Architecture | its line below; also §L1 when techdebt is not assigned |
 | Testing | its line below, H5, H11, H12, and H13 |
 | Accessibility | its line below |
-| Layout | its line below; only when the reviewer task names a mockup path |
+| Layout | its line below; only when the reviewer task names a mockup path; Presence runs before Numbers |
 | Techdebt | §L0 when a plan or design doc is in scope; §L1; §L2; §L3 except H5, H11, H12, and H13; whole-tree audits add §Periodic audit |
 
 - **Security**: input validation and sanitization; authentication and authorization; injection, XSS, CSRF; secrets exposure.
@@ -96,11 +96,17 @@ A finding from a dimension line cites the dimension name as its Rule; a check fi
   Also: edge cases; integration completeness; brittleness.
 - **Accessibility**: WCAG 2.1 AA; semantic HTML and ARIA; keyboard navigation; screen readers.
   Also: color contrast; focus order; alternative text; zoom and responsive layout.
-- **Layout**: the implementation reproduces the mockup's numbers; every check is arithmetic, never an image.
+- **Layout**: the implementation reproduces the mockup's elements, then its numbers; every check is text or arithmetic, never an image.
+  Presence (first, mandatory): the inventory is `<mockup>.inventory.json`; absent that, derive it from the mockup's `data-el`, visible-label and aria-label nodes, excluding `data-mock-only`, and write it to a file.
+  Diff the inventory against the rendered DOM or accessibility tree, dumped as JSON by a headless browser per route and state; no dump possible = map each inventory id to file:line by reading the code.
+  Every inventory element is checked, never a sample: an absent element = High finding; a region whose heading, control, column, or tab count differs = High finding; element order differs within a region = Medium finding.
+  Report `inventory N / present P / missing M / different D` before any numeric finding.
   Numbers: stylesheet values resolved to tokens; rendered boxes only from a JSON box dump the project already produces; tolerance 0 for tokens, ≤ 0.5 CSS px for boxes.
   Checks: a spacing, radius, or border-width value that differs from the mockup's token = finding; unequal sibling gaps in one container = finding; outer padding < sibling gap or sibling gap < inner gap = finding.
   Also: an alignment declaration that differs from the mockup's = finding; a child box outside the parent content box = finding (Medium); container child radius ≠ max(0, parent radius − inset) = finding; a component uses its M3 `container-shape`, otherwise its own `*-shape` token, instead.
   Also: an element with no number (runtime-computed value, no box dump) = Medium finding tagged `needs-user-decision`; never use a screenshot.
+  Cascade: a declared token counts only when the computed value matches it; with a headless dump, compare `getComputedStyle` spacing, border, and radius per inventory element to the mockup token (tolerance 0); a mismatch = High finding.
+  Also: the built CSS bundle's first `@layer` statement must match the framework's intended order (Tailwind: theme, base, components, utilities); any other order = High finding.
 
 ## L0 Plan gate
 

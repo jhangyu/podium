@@ -20,7 +20,10 @@ Define each round's milestone with **mechanically checkable acceptance criteria*
 
 Review happens once per round, not per member or per deliverable.
 The reviewer task lists assigned dimensions `techdebt, architecture` plus any others the diff needs; they are mandatory every round.
-A diff that implements a UI mockup adds `layout`, and the task names the mockup path.
+A diff that implements a UI mockup adds `layout` by name, and the task names the mockup path and its inventory path.
+Ad-hoc dimension text such as "structure fidelity (regions, breakpoints)" does not replace `layout`; the lead does not pre-narrow which mockup parts to check.
+Mockup-implementation rounds add the milestone acceptance item "Layout Presence: missing = 0, different = 0 (or each difference user-approved)";
+function reachability or build success never substitutes for it.
 When every task in the round is complete (with test-runner PASS evidence where a test-runner exists),
 spawn a single `podium:team-reviewer` named `round-{N}-reviewer-{model}` scoped to the round's combined diff
 — across all squad worktrees when squads are in use.
@@ -39,6 +42,7 @@ Its verdict goes to the main agent (or team-lead / orchestrator) and to no one e
 1. The orchestrator receives squad-lead summaries only; it does not micro-manage members.
 2. **Spot-check**: the orchestrator personally verifies 1–2 key claims per squad against evidence — it reads the evidence record and the code and does not re-execute checks a valid record covers,
    per the evidence discipline in `${CLAUDE_PLUGIN_ROOT}/protocols/verification.md`.
+   For a mockup implementation, the spot-check is 2 random inventory ids per page, located in code or DOM by the orchestrator itself.
 3. **Stall watchdog**: an idle notification carrying NO outbound `[to <member>]` summary, from a member that was just sent a command,
    means that member ended its turn without delivering — nudge it once immediately (idle wake-ups are messages, not polling).
    If the SAME member or relay hop drops its results twice, BYPASS it:
