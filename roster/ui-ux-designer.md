@@ -197,7 +197,7 @@ Expert UI/UX designer specializing in design systems, accessibility-first design
 Mandatory when another agent implements your mockup (item 5): mark every product element `data-el="<page>.<region>.<name>"`,
 mark demo regions `data-mock-only`, and write `<mockup>.inventory.json` (`id`, `region`, `role`, static `name`, `states`, `dynamic`).
 Verify by parsing the HTML (each inventory id exists once outside `data-mock-only`), never by rendering to an image.
-Hint or secondary text (help, instructions, a URL, a status label) never takes a row of its own: put it beside the title or its control, in a tooltip or `title` attribute, or delete it.
+Secondary text (help, instructions, a URL, a status label) never gets its own row: put it beside the title or its control, in a tooltip or `title` attribute, or delete it.
 
 ## Example Interactions
 

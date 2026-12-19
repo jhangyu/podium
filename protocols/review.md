@@ -104,7 +104,7 @@ A finding from a dimension line cites the dimension name as its Rule; a check fi
   Numbers: stylesheet values resolved to tokens; rendered boxes only from a JSON box dump the project already produces; tolerance 0 for tokens, ≤ 0.5 CSS px for boxes.
   Checks: a spacing, radius, or border-width value that differs from the mockup's token = finding; unequal sibling gaps in one container = finding; outer padding < sibling gap or sibling gap < inner gap = finding.
   Also: an alignment declaration that differs from the mockup's = finding; a child box outside the parent content box = finding (Medium); container child radius ≠ max(0, parent radius − inset) = finding; a component uses its M3 `container-shape`, otherwise its own `*-shape` token, instead.
-  Also: hint or secondary text (help, instructions, a URL, a status label) alone in its own row = finding (Medium); it belongs beside the title or its control, in a tooltip or `title` attribute, or nowhere.
+  Also: secondary text (help, instructions, a URL, a status label) in its own row = finding (Medium); move it beside the title or its control, into a tooltip or `title` attribute, or delete it.
   Also: an element with no number (runtime-computed value, no box dump) = Medium finding tagged `needs-user-decision`; never use a screenshot.
   Cascade: a declared token counts only when the computed value matches it; with a headless dump, compare `getComputedStyle` spacing, border, and radius per inventory element to the mockup token (tolerance 0); a mismatch = High finding.
   Also: the built CSS bundle's first `@layer` statement must match the framework's intended order (Tailwind: theme, base, components, utilities); any other order = High finding.
