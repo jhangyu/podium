@@ -125,6 +125,7 @@ Mandatory when the deliverable is a mockup another agent implements:
 3. Report coverage two ways: spec functions → `data-el` ids, and inventory size per region.
    A spec function with no `data-el` is uncovered; a `data-el` with no spec function is listed for the lead.
 4. Verify by parsing your own HTML: every inventory id exists exactly once outside `data-mock-only`; never render to an image.
+5. Hint or secondary text (help, instructions, a URL, a status label) never takes a row of its own: put it beside the title or its control, in a tooltip or `title` attribute, or delete it.
 
 ## Example Interactions
 
